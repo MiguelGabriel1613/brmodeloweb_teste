@@ -1,0 +1,239 @@
+{
+  "project": {
+    "name": "Feira Online",
+    "entities": [
+      {
+        "name": "agricultores",
+        "attributes": [
+          {
+            "name": "id_agricultor",
+            "type": "INT",
+            "pk": true,
+            "auto": true
+          },
+          {
+            "name": "nome",
+            "type": "VARCHAR(100)",
+            "nn": true
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(100)",
+            "nn": true,
+            "unique": true
+          },
+          {
+            "name": "senha",
+            "type": "VARCHAR(255)",
+            "nn": true
+          },
+          {
+            "name": "telefone",
+            "type": "VARCHAR(20)"
+          },
+          {
+            "name": "endereco_pessoal",
+            "type": "VARCHAR(255)"
+          }
+        ]
+      },
+      {
+        "name": "populacao",
+        "attributes": [
+          {
+            "name": "id_populacao",
+            "type": "INT",
+            "pk": true,
+            "auto": true
+          },
+          {
+            "name": "nome",
+            "type": "VARCHAR(100)",
+            "nn": true
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(100)",
+            "nn": true,
+            "unique": true
+          },
+          {
+            "name": "senha",
+            "type": "VARCHAR(255)",
+            "nn": true
+          },
+          {
+            "name": "telefone",
+            "type": "VARCHAR(20)"
+          }
+        ]
+      },
+      {
+        "name": "feiras",
+        "attributes": [
+          {
+            "name": "id_feira",
+            "type": "INT",
+            "pk": true,
+            "auto": true
+          },
+          {
+            "name": "id_agricultor_organizador",
+            "type": "INT",
+            "fk": "agricultores.id_agricultor"
+          },
+          {
+            "name": "nome_feira",
+            "type": "VARCHAR(100)",
+            "nn": true
+          },
+          {
+            "name": "descricao",
+            "type": "TEXT"
+          },
+          {
+            "name": "data_feira",
+            "type": "DATE",
+            "nn": true
+          },
+          {
+            "name": "horario_inicio",
+            "type": "TIME"
+          },
+          {
+            "name": "horario_fim",
+            "type": "TIME"
+          },
+          {
+            "name": "endereco_feira",
+            "type": "VARCHAR(255)",
+            "nn": true
+          },
+          {
+            "name": "cep_feira",
+            "type": "VARCHAR(10)",
+            "nn": true
+          }
+        ]
+      },
+      {
+        "name": "participacoes_feira",
+        "attributes": [
+          {
+            "name": "id_participacao",
+            "type": "INT",
+            "pk": true,
+            "auto": true
+          },
+          {
+            "name": "id_feira",
+            "type": "INT",
+            "fk": "feiras.id_feira"
+          },
+          {
+            "name": "id_agricultor",
+            "type": "INT",
+            "fk": "agricultores.id_agricultor"
+          },
+          {
+            "name": "data_registro",
+            "type": "DATETIME",
+            "nn": true
+          }
+        ]
+      },
+      {
+        "name": "produtos",
+        "attributes": [
+          {
+            "name": "id_produto",
+            "type": "INT",
+            "pk": true,
+            "auto": true
+          },
+          {
+            "name": "id_agricultor",
+            "type": "INT",
+            "fk": "agricultores.id_agricultor"
+          },
+          {
+            "name": "nome_produto",
+            "type": "VARCHAR(100)",
+            "nn": true
+          },
+          {
+            "name": "descricao",
+            "type": "TEXT"
+          },
+          {
+            "name": "preco",
+            "type": "DECIMAL(10,2)",
+            "nn": true
+          },
+          {
+            "name": "unidade_medida",
+            "type": "VARCHAR(50)"
+          }
+        ]
+      },
+      {
+        "name": "feiras_produtos",
+        "attributes": [
+          {
+            "name": "id_feira",
+            "type": "INT",
+            "fk": "feiras.id_feira",
+            "pk": true
+          },
+          {
+            "name": "id_produto",
+            "type": "INT",
+            "fk": "produtos.id_produto",
+            "pk": true
+          }
+        ]
+      },
+      {
+        "name": "pre_compras",
+        "attributes": [
+          {
+            "name": "id_pre_compra",
+            "type": "INT",
+            "pk": true,
+            "auto": true
+          },
+          {
+            "name": "id_populacao",
+            "type": "INT",
+            "fk": "populacao.id_populacao"
+          },
+          {
+            "name": "id_produto",
+            "type": "INT",
+            "fk": "produtos.id_produto"
+          },
+          {
+            "name": "id_agricultor",
+            "type": "INT",
+            "fk": "agricultores.id_agricultor"
+          },
+          {
+            "name": "quantidade",
+            "type": "INT",
+            "nn": true
+          },
+          {
+            "name": "data_compra",
+            "type": "DATETIME",
+            "nn": true
+          },
+          {
+            "name": "status_pedido",
+            "type": "ENUM('pendente','confirmado','cancelado')",
+            "nn": true
+          }
+        ]
+      }
+    ]
+  }
+}
